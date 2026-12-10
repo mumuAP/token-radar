@@ -1,0 +1,13 @@
+.browser/
+preview/
+out-*/
+*.tar.gz
+snapshot.json
+check-result.json
+
+output/
+
+.browser-capture/
+model-trial.json
+browser-check.json
+out/

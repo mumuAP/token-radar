@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {readFileSync,readdirSync,statSync,mkdtempSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import vm from 'node:vm';
+import {buildDossier} from './vendor/makefun-board.ts';
+import './dashboard/model.js';
+import './dashboard/farm.js';
+const snapshot=JSON.parse(readFileSync('../token-radar-01-kit/input/snapshot.json'));
+const run=dir=>execFileSync(process.execPath,['main.ts','--output',dir],{stdio:'pipe'});
+run('out-a');run('out-b');
+function files(dir,prefix=''){return readdirSync(dir).flatMap(f=>statSync(join(dir,f)).isDirectory()?files(join(dir,f),prefix+f+'/'):[prefix+f]);}
+for(const f of files('out-a'))assert.deepEqual(readFileSync(join('out-a',f)),readFileSync(join('out-b',f)),f);
+console.log('PASS complete output byte determinism');
+const {rows}=JSON.parse(readFileSync('out-a/board.json'));assert(rows.length>=100);assert.equal(new Set(rows.map(p=>p.slug)).size,rows.length);assert(new Set(rows.map(p=>p.implied_value_usd)).size>1);
+for(const s of snapshot.watchlist)assert(rows.some(p=>p.slug===s));
+rows.forEach((p,i)=>{assert.equal(p.rank,i+1);assert(Number.isSafeInteger(p.implied_value_usd)&&p.implied_value_usd>0);assert(!RadarModel.recorded(p));assert(!i||rows[i-1].implied_value_usd>=p.implied_value_usd);assert(p.farm_steps.length>=3&&p.farm_steps.length<=12);p.farm_steps.forEach(s=>assert(s.length>=20&&s.length<=600));assert(p.low<=p.high);assert(p.rank_low<=p.rank_high);});console.log('PASS candidate, watchlist, rank, value, farm contracts');
+let context=vm.createContext({});vm.runInContext(readFileSync('dashboard/model.js','utf8'),context);const browser=context.RadarModel.run(snapshot);assert.equal(JSON.stringify(browser.rows.map(p=>[p.slug,p.rank,p.implied_value_usd,p.low,p.high])),JSON.stringify(rows.map(p=>[p.slug,p.rank,p.implied_value_usd,p.low,p.high])));console.log('PASS browser-compatible engine / main values and bootstrap');
+let training=Array.from({length:50},(_,i)=>({x:[1,i/10],y:2+i/5}));let fit=RadarModel.fit(training,[0,1]);assert(Math.abs(RadarModel.predict(fit,{x:[1,2]})-6)<.2);let logistic=RadarModel.fit(training.map((p,i)=>({...p,y:i>24?1:0})),[0,1],true);assert(RadarModel.predict(logistic,{x:[1,4]})>RadarModel.predict(logistic,{x:[1,1]}));console.log('PASS regression scale and logistic direction');
+const bytes=files('dashboard').reduce((s,f)=>s+statSync(join('dashboard',f)).size,0);assert(bytes<60000);assert.deepEqual(readFileSync('out-a/dossier.json'),Buffer.from(buildDossier('out-a',{text_max_bytes:65536})));assert(statSync('out-a/dossier.json').size<=1536*1024);assert(readFileSync('out-a/dossier.json','utf8').includes('function fit('));console.log('PASS dashboard source',bytes,'and canonical dossier');
+const shots=files('screenshots');assert.equal(shots.length,3);for(const f of shots){const b=readFileSync(join('screenshots',f));assert.equal(b.subarray(1,4).toString(),'PNG');let w=b.readUInt32BE(16),h=b.readUInt32BE(20);assert(Math.max(w,h)<=1440&&Math.min(w,h)>=800);assert(b.length>=307200&&b.length<=350000,`${f}: ${b.length} bytes`);}console.log('PASS screenshot dimensions and requested byte range');

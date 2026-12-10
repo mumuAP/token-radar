@@ -1,0 +1,41 @@
+# Upgrade status — experimental, not submission-ready
+
+## Handwritten Chrome integration follow-up
+
+The new standalone `tests/chrome.mjs` was authored directly with apply_patch, without a formatter, generated source or copied test module. It launches an isolated local Chrome via Node standard-library CDP and checks real DOM handlers, all four tabs, ledger destinations, all 193 board values, details and uncertainty, combined filters, sorting, actual export Blob parsing, empty/filtered exports, escaping and deliberately corrupted startup data. The CSV boundary test identified a formula-injection risk: string fields now receive a leading apostrophe for formula prefixes; numeric fields including negative net returns remain numbers. No visual styling was changed. README and HANDOFF distinguish current instructions from retained historical paths and models. Authorship eligibility remains for a fresh parent bundle/check, not an inference from line counts.
+
+Validation of this follow-up: standalone Chrome suite and `node tests/regression.mjs` passed; default `node main.ts` output matches the tested board and canonical dossier. Dashboard source is 41,904 bytes; dossier is 1,427,225 bytes. All three screenshots were recaptured in real Chrome: 310,606 / 317,738 / 310,546 bytes, unchanged from the previously visually reviewed captures. No official check was run with an old transcript bundle.
+
+Baseline: c4e9195. Branch: feat/validated-radar. The working tree was clean before implementation. Main branch is unchanged. Compared with original b53f611, this baseline already contained candidate eligibility and regression work; this iteration does not assume b53f611 is HEAD.
+
+Implemented in this session: shared dashboard/model.js Huber scale fit, logistic recorded-token classification, leave-one-out and listing-order cohort comparisons, fixed-seed placebo, category shrinkage ablation for valuation, 200 bootstrap refits, 193 candidate-only rows and 40 watchlist records, shared farm cost arithmetic, four offline tabs, detail and sensitivity, CSV/JSON, actual Chrome recomputation and screenshots.
+
+Important limits: no future labels. The 12-month probability is an assumed constant-hazard transformation of a cross-sectional classifier. Tracking age does not establish tokenless age. Cohort splits use present-day features and are not historical backtests. Feature selection is not nested; reported CV is exploratory. Residual calibration/audit targets are disjoint but LOO training overlaps, so coverage is not an independent test-set guarantee. Bootstrap intervals describe fitted-parameter variability, not predictive coverage. Logistic category terms are not yet implemented. Eligibility uses snapshot fields plus the official watchlist to resolve asset ambiguity.
+
+Actual metrics on this snapshot: 128 positive-cap/positive-TVL references; 4.95x LOO geometric absolute multiplicative error, recorded-status Brier 0.238 / AUC 0.604. Scale exponent 0.478. No retained growth/age in value fit; no retained valuation category effect because it failed the dual comparison. Bootstrap 200. Steakhouse about $34.91M. Do not describe these results as high predictive accuracy.
+
+Remaining acceptance work: PNG files are actual 1440x1000 Chrome captures but below requested 300–350KB; do not pad them. Full acceptance remains red on this explicit requirement. Category-aware classification, stronger independent interval audit and broader regression tests remain work. Current engine was run on Node 24.16.0, not an installed Node 22 runtime. The new session must be bundled by the outer workflow; the old c4e9195 transcript bundle does not establish authorship of this change. No claim of >30% own-code attribution until a fresh official check establishes it.
+
+No network fetch, push, upload, wallet operation, kit edit or vendor edit was performed. Original cover is preserved locally at preview/baseline-1-overview.png. Source code is handwritten in this session. buildDossier remains the official unchanged implementation.
+
+Acceptance run: deterministic output, board contracts, shared engine equality, regression direction, dashboard 22,997 bytes and canonical dossier equality passed. Screenshot minimum-size assertion failed (97,526 / 117,158 / 95,390 bytes). Old transcript official check failed thinking_reproduces at 29.6%; fresh bundle required. This is an experimental checkpoint, not a passing release.
+
+User-provided baseline verification: GitHub public API confirmed remote b53f611 text differs from c4e9195 only by CRLF; business tree is equivalent. This session records that supplied finding without another network request.
+
+## Completed follow-up (supersedes experimental gaps above)
+
+The user reports that GitHub public API verification found b53f611 and c4e9195 business trees equivalent, with text differences limited to CRLF. This finding is user-supplied; this follow-up did not access external accounts.
+
+Category classification now fits penalized category log-odds offsets entirely inside each training fold. Penalties 2, 8 and 32 are compared on 758 leave-one-out targets and 379 listed-date ordered targets; penalty 2 improves both Brier comparisons and is selected. Selected LOO Brier/AUC: 0.2141867626 / 0.7062738979; cohort Brier/AUC: 0.2317575423 / 0.6653209980. Selection and reported CV share folds, so these are model-selection diagnostics rather than an unbiased nested estimate. The future probability remains an explicit constant-hazard scenario, not validated future issuance.
+
+Independent market-cap interval audit uses deterministic disjoint development/calibration/audit partitions of 76/26/26 records. Feature selection and fitting see development only. Calibration determines absolute log-error radii; audit outcomes are never used for selection, fitting or calibration. Coverage is 9/26 at nominal 50%, 21/26 at nominal 80%. This audits a development-only value predictor, not the full-data production refit, and does not cover future launches, rewards or the probability-weighted value. Category valuation offsets are omitted in this audit. Bootstrap P25–P75 remains conditional fitted-parameter uncertainty with selected structure fixed.
+
+Placebo noise is diagnostic only and can never be selected for production, including if it improves a diagnostic fold. Production bootstrap uses the selected category penalty and refits offsets within each resample.
+
+UI includes real snapshot scatter/density plots, value interval forest, independent audit intervals, 200-refit value/rank distributions, peer ledger and farm sensitivity heatmap. Density colors are display smoothing, not confidence bands. Charts are part of the offline page, with point tooltips; selectors update candidate interval/distribution views. Reference and full-population panels remain explicitly labeled. All three screenshots are actual unmodified Chrome captures at 1440×1440, default PNG encoding: 310606 / 317738 / 310546 bytes. No padding, metadata insertion, noise or compression modification.
+
+Full tests: deterministic complete output comparison; 193 candidate rows and all 40 watchlist entries; ordering/uniqueness/integer/step bounds; shared browser-compatible engine agreement; regression and logistic checks; audit-label perturbation and split-disjointness; exact coverage denominators; unseen-category fallback; farm gas, transaction count, opportunity cost, net, hourly and break-even calculations; PNG CRC, IEND and decompression; canonical dossier equality and source/cap limits. Actual Chrome recomputation also passes. Node runtime is 24.16.0 (kit accepts 22.18+ including newer majors).
+
+The parent session will create a fresh transcript bundle and independently run official check. No old-bundle eligibility conclusion applies to this follow-up. No push, upload, external-account access, vendor edits or kit edits.
+
+Final measured artifact sizes: dashboard 41,692 bytes; canonical dossier 1,427,011 bytes; board 1,595,404 bytes. All six dashboard source files appear whole in dossier text, including category fitting/comparison, independent audit and chart distributions. Final screenshots 310,606 / 317,738 / 310,546 bytes. Actual Chrome input-event filtering was checked after fixing the chart wrapper event binding.
