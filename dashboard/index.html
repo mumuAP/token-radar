@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal / Token radar</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<aside>
+<b class="logo">◉ SIGNAL</b>
+<p>PROTOCOL INTELLIGENCE</p>
+<hr>
+<h3>01 / Launch radar</h3>
+<p>02 / Model & evidence</p>
+<div class="asidefoot">SEALED SNAPSHOT<br>
+<strong id="date">
+</strong>
+<p>Offline · reproducible<br>No wallet connection</p>
+</div>
+</aside>
+<main>
+<header>
+<span>RESEARCH DESK / TOKEN LAUNCHES</span>
+<span class="badge">● SNAPSHOT MODE</span>
+</header>
+<h1>Find the signal.<br>
+<em>Price the possibility.</em>
+</h1>
+<p class="intro">A transparent valuation lens for protocols with no token recorded.<br>Evidence first. No launch predictions. No promised rewards.</p>
+<section class="stats" id="stats">
+</section>
+<section class="workspace">
+<div class="topline">
+<h2>Protocol radar <small id="count">
+</small>
+</h2>
+<button id="model">Model notes ↗</button>
+</div>
+<nav>
+<button data-mode="watch" class="active">Watchlist</button>
+<button data-mode="early">All candidates</button>
+<button data-mode="live">References</button>
+<button data-mode="all">All protocols</button>
+</nav>
+<div class="filters">
+<input id="search" placeholder="Search protocol or chain…" aria-label="Search protocols">
+<select id="category" aria-label="Category">
+<option value="">All categories</option>
+</select>
+<select id="sort" aria-label="Sort">
+<option value="value">Implied value ↓</option>
+<option value="growth">7-day TVL change ↓</option>
+<option value="tvl">TVL ↓</option>
+</select>
+</div>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>RANK</th>
+<th>PROTOCOL / CATEGORY</th>
+<th>TVL</th>
+<th>7D CHANGE</th>
+<th>IMPLIED VALUE</th>
+<th>EVIDENCE</th>
+</tr>
+</thead>
+<tbody id="rows">
+</tbody>
+</table>
+</div>
+</section>
+<footer>Candidate values are modeled market-cap proxies. Reference 1 is a sorting placeholder, not a valuation. Watchlist is a subset of candidates.</footer>
+</main>
+<dialog id="detail">
+<button class="close" aria-label="Close detail">×</button>
+<div id="detailbody">
+</div>
+</dialog>
+<script src="../data.js">
+</script>
+<script src="app.js">
+</script>
+</body>
+</html>

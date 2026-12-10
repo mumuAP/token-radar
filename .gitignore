@@ -1,0 +1,8 @@
+.browser/
+preview/
+out-*/
+*.tar.gz
+snapshot.json
+check-result.json
+
+output/
