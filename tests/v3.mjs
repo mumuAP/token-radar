@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict';
+import {readFileSync,readdirSync,statSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {join} from 'node:path';
+import vm from 'node:vm';
+import {buildDossier} from '../vendor/makefun-board.ts';
+import '../dashboard/model.js';
+import '../dashboard/odds.js';
+import '../dashboard/farm.js';
+import './odds.mjs';
+const snapshotPath='../token-radar-01-kit-189/token-radar-01-kit/input/snapshot.json';
+const snapshot=JSON.parse(readFileSync(snapshotPath));
+for(const dir of ['out-v3-a','out-v3-b'])execFileSync(process.execPath,['main.ts','--input',snapshotPath,'--output',dir]);
+function files(dir,prefix=''){
+  return readdirSync(dir).flatMap(f=>statSync(join(dir,f)).isDirectory()?files(join(dir,f),prefix+f+'/'):[prefix+f]);
+}
+assert.deepEqual(files('out-v3-a'),files('out-v3-b'));
+for(const f of files('out-v3-a'))assert.deepEqual(readFileSync(join('out-v3-a',f)),readFileSync(join('out-v3-b',f)),f);
+const context={window:{}};vm.runInNewContext(readFileSync('out-v3-a/data.js','utf8'),context);
+const result=context.window.RADAR.result;
+const rows=JSON.parse(readFileSync('out-v3-a/board.json')).rows;
+assert(rows.length>=100&&rows.length<=4000);
+assert.equal(new Set(rows.map(p=>p.slug)).size,rows.length);
+assert.equal(result.ledger.length,758);
+assert.equal(new Set(result.ledger.map(p=>p.slug)).size,758);
+assert.equal(rows.filter(p=>p.watch).length,40);
+for(const slug of snapshot.watchlist)assert(rows.some(p=>p.slug===slug));
+rows.forEach((p,i)=>{
+  assert.equal(p.rank,i+1);assert(!RadarModel.recorded(p));
+  assert(Number.isSafeInteger(p.implied_value_usd)&&p.implied_value_usd>0);
+  if(i)assert(rows[i-1].implied_value_usd>=p.implied_value_usd);
+  assert(p.farm_steps.length>=3&&p.farm_steps.length<=12);
+  p.farm_steps.forEach(s=>assert(s.trim().length>=20&&s.trim().length<=600));
+  assert.equal(p.value_samples.length,200);
+  const f=RadarFarm.plan(p);assert.equal(f.capital,5000);assert.equal(f.share,.07);
+  assert.equal(f.expected,p.implied_value_usd*.07*5000/(p.tvl_usd+5000));
+  if(f.break_even_capital!==null)assert(Math.abs(RadarFarm.plan(p,f.break_even_capital).net)<1e-7);
+});
+assert.equal(new Set(rows.map(p=>JSON.stringify(p.farm_steps))).size,rows.length);
+assert(new Set(rows.map(p=>p.implied_value_usd)).size>1);
+assert.equal(result.validation.classification.report.table.find(p=>p.feature==='noise').retained,false);
+assert.deepEqual(readFileSync('out-v3-a/dossier.json'),Buffer.from(buildDossier('out-v3-a',{text_max_bytes:65536})));
+assert(statSync('out-v3-a/dossier.json').size<=1.5*1024*1024);
+const sourceBytes=files('dashboard').reduce((s,f)=>s+statSync(join('dashboard',f)).size,0);
+assert(sourceBytes<=64500);
+const dossier=JSON.parse(readFileSync('out-v3-a/dossier.json'));
+const text=JSON.stringify(dossier);
+for(const f of files('dashboard'))assert(text.includes(JSON.stringify(readFileSync(join('dashboard',f),'utf8')).slice(1,-1)),f+' missing or truncated');
+const shots=files('screenshots-v3');assert.equal(shots.length,4);
+for(const f of shots){const b=readFileSync(join('screenshots-v3',f));assert.equal(b.readUInt16BE(0),0xffd8);assert(b.length<=512*1024);}
+console.log(JSON.stringify({pass:true,rows:rows.length,sourceBytes,dossierBytes:statSync('out-v3-a/dossier.json').size,deterministic:true}));

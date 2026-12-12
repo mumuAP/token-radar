@@ -1,0 +1,687 @@
+{
+  "validation": {
+    "value_summary": {
+      "loo": {
+        "error": 4.837218299864887,
+        "median": 3.9197570348638884,
+        "n": 128
+      },
+      "walk_forward": {
+        "error": 4.7391810806114405,
+        "median": 2.745266118523886,
+        "n": 31
+      },
+      "flat_loo": {
+        "error": 6.092188565901537,
+        "median": 5.092389004298524,
+        "n": 128
+      },
+      "flat_walk_forward": {
+        "error": 7.037173016836513,
+        "median": 5.046890422646124,
+        "n": 31
+      }
+    },
+    "value": [
+      {
+        "features": "0,1",
+        "loo": {
+          "error": 4.9527960238227156,
+          "median": 3.7040089725201857,
+          "n": 128
+        },
+        "cohort": {
+          "error": 4.7838760201226025,
+          "median": 2.443041713284363,
+          "n": 31
+        },
+        "retained": true,
+        "placebo": false
+      },
+      {
+        "features": "0,1,2",
+        "loo": {
+          "error": 4.968298987993429,
+          "median": 3.806507623863211,
+          "n": 128
+        },
+        "cohort": {
+          "error": 4.79918142251583,
+          "median": 2.484622952906033,
+          "n": 31
+        },
+        "retained": false,
+        "placebo": false
+      },
+      {
+        "features": "0,1,3",
+        "loo": {
+          "error": 5.0185586062644765,
+          "median": 3.848380830598248,
+          "n": 128
+        },
+        "cohort": {
+          "error": 5.031044358155645,
+          "median": 2.396916218519076,
+          "n": 31
+        },
+        "retained": false,
+        "placebo": false
+      },
+      {
+        "features": "0,1,2,3",
+        "loo": {
+          "error": 5.0353786733603485,
+          "median": 3.9018597714590846,
+          "n": 128
+        },
+        "cohort": {
+          "error": 5.049052072944153,
+          "median": 2.388468610701077,
+          "n": 31
+        },
+        "retained": false,
+        "placebo": false
+      },
+      {
+        "features": "0,1,4",
+        "loo": {
+          "error": 5.000624911891257,
+          "median": 3.9199195419495325,
+          "n": 128
+        },
+        "cohort": {
+          "error": 4.74180063228655,
+          "median": 2.487239705858578,
+          "n": 31
+        },
+        "retained": false,
+        "placebo": true
+      }
+    ],
+    "status": [
+      {
+        "feature": "tvl",
+        "cv": {
+          "brier": 0.23913068024372516,
+          "auc": 0.5485415223581929,
+          "n": 518,
+          "baseline_brier": 0.24255797017695815
+        },
+        "cohort": {
+          "brier": 0.2983065515122142,
+          "auc": 0.6045454545454545,
+          "n": 223,
+          "baseline_brier": 0.30528499058918435
+        },
+        "retained": true
+      },
+      {
+        "feature": "age",
+        "cv": {
+          "brier": 0.20498716841953357,
+          "auc": 0.7314400061571615,
+          "n": 518,
+          "baseline_brier": 0.24255797017695815
+        },
+        "cohort": {
+          "brier": 0.23380306292011035,
+          "auc": 0.5731643356643357,
+          "n": 223,
+          "baseline_brier": 0.30528499058918435
+        },
+        "retained": true
+      },
+      {
+        "feature": "growth",
+        "cv": {
+          "brier": 0.20177742600724471,
+          "auc": 0.738690063880551,
+          "n": 518,
+          "baseline_brier": 0.24255797017695815
+        },
+        "cohort": {
+          "brier": 0.230913194044732,
+          "auc": 0.588986013986014,
+          "n": 223,
+          "baseline_brier": 0.30528499058918435
+        },
+        "retained": true
+      },
+      {
+        "feature": "category",
+        "cv": {
+          "brier": 0.18691118090894934,
+          "auc": 0.7762025706149465,
+          "n": 518,
+          "baseline_brier": 0.24255797017695815
+        },
+        "cohort": {
+          "brier": 0.21640636414605396,
+          "auc": 0.6615384615384615,
+          "n": 223,
+          "baseline_brier": 0.30528499058918435
+        },
+        "retained": true
+      },
+      {
+        "feature": "version",
+        "cv": {
+          "brier": 0.1839650831377731,
+          "auc": 0.7844223812822289,
+          "n": 518,
+          "baseline_brier": 0.24255797017695815
+        },
+        "cohort": {
+          "brier": 0.21166268501249738,
+          "auc": 0.6761363636363636,
+          "n": 223,
+          "baseline_brier": 0.30528499058918435
+        },
+        "retained": true
+      },
+      {
+        "feature": "family",
+        "cv": {
+          "brier": 0.15502933459269716,
+          "auc": 0.8488416839836835,
+          "n": 518,
+          "baseline_brier": 0.24255797017695815
+        },
+        "cohort": {
+          "brier": 0.19352394928591146,
+          "auc": 0.727972027972028,
+          "n": 223,
+          "baseline_brier": 0.30528499058918435
+        },
+        "retained": true
+      },
+      {
+        "feature": "chains",
+        "cv": {
+          "brier": 0.1554248801242989,
+          "auc": 0.8482105749249595,
+          "n": 518,
+          "baseline_brier": 0.24255797017695815
+        },
+        "cohort": {
+          "brier": 0.19400333480880974,
+          "auc": 0.7269230769230769,
+          "n": 223,
+          "baseline_brier": 0.30528499058918435
+        },
+        "retained": false
+      },
+      {
+        "feature": "noise",
+        "cv": {
+          "brier": 0.15482900303096797,
+          "auc": 0.8498268298314477,
+          "n": 518,
+          "baseline_brier": 0.24255797017695815
+        },
+        "cohort": {
+          "brier": 0.19566822491361702,
+          "auc": 0.7234265734265735,
+          "n": 223,
+          "baseline_brier": 0.30528499058918435
+        },
+        "retained": false
+      }
+    ],
+    "category": true,
+    "category_loo": {
+      "error": 4.837218299864887,
+      "median": 3.9197570348638884,
+      "n": 128
+    },
+    "category_cohort": {
+      "error": 4.7391810806114405,
+      "median": 2.745266118523886,
+      "n": 31
+    },
+    "error": 4.837218299864887,
+    "brier": 0.15502933459269716,
+    "auc": 0.8488416839836835,
+    "n": 518,
+    "baseline_brier": 0.24255797017695815,
+    "classification": {
+      "selected": null,
+      "table": [],
+      "report": {
+        "n": 518,
+        "groups": [
+          "base",
+          "tvl",
+          "age",
+          "growth",
+          "category",
+          "version",
+          "family"
+        ],
+        "cv": {
+          "brier": 0.15502933459269716,
+          "auc": 0.8488416839836835,
+          "n": 518,
+          "baseline_brier": 0.24255797017695815
+        },
+        "cohort": {
+          "brier": 0.19352394928591146,
+          "auc": 0.727972027972028,
+          "n": 223,
+          "baseline_brier": 0.30528499058918435
+        },
+        "baseline": {
+          "cv": {
+            "brier": 0.24255797017691738,
+            "auc": 0.44903409528207494,
+            "n": 518,
+            "baseline_brier": 0.24255797017695815
+          },
+          "cohort": {
+            "brier": 0.3052849905775124,
+            "auc": 0.5533216783216783,
+            "n": 223,
+            "baseline_brier": 0.30528499058918435
+          }
+        },
+        "table": [
+          {
+            "feature": "tvl",
+            "cv": {
+              "brier": 0.23913068024372516,
+              "auc": 0.5485415223581929,
+              "n": 518,
+              "baseline_brier": 0.24255797017695815
+            },
+            "cohort": {
+              "brier": 0.2983065515122142,
+              "auc": 0.6045454545454545,
+              "n": 223,
+              "baseline_brier": 0.30528499058918435
+            },
+            "retained": true
+          },
+          {
+            "feature": "age",
+            "cv": {
+              "brier": 0.20498716841953357,
+              "auc": 0.7314400061571615,
+              "n": 518,
+              "baseline_brier": 0.24255797017695815
+            },
+            "cohort": {
+              "brier": 0.23380306292011035,
+              "auc": 0.5731643356643357,
+              "n": 223,
+              "baseline_brier": 0.30528499058918435
+            },
+            "retained": true
+          },
+          {
+            "feature": "growth",
+            "cv": {
+              "brier": 0.20177742600724471,
+              "auc": 0.738690063880551,
+              "n": 518,
+              "baseline_brier": 0.24255797017695815
+            },
+            "cohort": {
+              "brier": 0.230913194044732,
+              "auc": 0.588986013986014,
+              "n": 223,
+              "baseline_brier": 0.30528499058918435
+            },
+            "retained": true
+          },
+          {
+            "feature": "category",
+            "cv": {
+              "brier": 0.18691118090894934,
+              "auc": 0.7762025706149465,
+              "n": 518,
+              "baseline_brier": 0.24255797017695815
+            },
+            "cohort": {
+              "brier": 0.21640636414605396,
+              "auc": 0.6615384615384615,
+              "n": 223,
+              "baseline_brier": 0.30528499058918435
+            },
+            "retained": true
+          },
+          {
+            "feature": "version",
+            "cv": {
+              "brier": 0.1839650831377731,
+              "auc": 0.7844223812822289,
+              "n": 518,
+              "baseline_brier": 0.24255797017695815
+            },
+            "cohort": {
+              "brier": 0.21166268501249738,
+              "auc": 0.6761363636363636,
+              "n": 223,
+              "baseline_brier": 0.30528499058918435
+            },
+            "retained": true
+          },
+          {
+            "feature": "family",
+            "cv": {
+              "brier": 0.15502933459269716,
+              "auc": 0.8488416839836835,
+              "n": 518,
+              "baseline_brier": 0.24255797017695815
+            },
+            "cohort": {
+              "brier": 0.19352394928591146,
+              "auc": 0.727972027972028,
+              "n": 223,
+              "baseline_brier": 0.30528499058918435
+            },
+            "retained": true
+          },
+          {
+            "feature": "chains",
+            "cv": {
+              "brier": 0.1554248801242989,
+              "auc": 0.8482105749249595,
+              "n": 518,
+              "baseline_brier": 0.24255797017695815
+            },
+            "cohort": {
+              "brier": 0.19400333480880974,
+              "auc": 0.7269230769230769,
+              "n": 223,
+              "baseline_brier": 0.30528499058918435
+            },
+            "retained": false
+          },
+          {
+            "feature": "noise",
+            "cv": {
+              "brier": 0.15482900303096797,
+              "auc": 0.8498268298314477,
+              "n": 518,
+              "baseline_brier": 0.24255797017695815
+            },
+            "cohort": {
+              "brier": 0.19566822491361702,
+              "auc": 0.7234265734265735,
+              "n": 223,
+              "baseline_brier": 0.30528499058918435
+            },
+            "retained": false
+          }
+        ]
+      }
+    },
+    "independent": {
+      "development": [
+        "veranta",
+        "usd-ai",
+        "liqwid",
+        "ankr",
+        "inverse-finance-firm",
+        "obol",
+        "yield-basis",
+        "symbiosis",
+        "hydration-dex",
+        "tornado-cash",
+        "portal",
+        "b2-buzz",
+        "pinksale",
+        "biconomy.com",
+        "infrared-finance",
+        "lido",
+        "sdai",
+        "resolv-usr",
+        "zyfai",
+        "kaio",
+        "hyperlane",
+        "ssv-network",
+        "veno-finance",
+        "aquarius-stellar",
+        "rocket-pool",
+        "ekubo",
+        "concrete",
+        "stader",
+        "manta-pacific",
+        "backpack",
+        "gravity-bridge",
+        "team-finance",
+        "zama",
+        "zerobase-cedefi",
+        "bifi",
+        "equilibria",
+        "exactly",
+        "frankencoin",
+        "merlinswap",
+        "treehouse-protocol",
+        "thorchain-dex",
+        "harvest-finance",
+        "gains-network",
+        "morpheusai",
+        "flokifi-locker",
+        "benqi-lending",
+        "fuel-bridge",
+        "quickswap-dex",
+        "resupply",
+        "babylon-protocol",
+        "mexc",
+        "astar-dapps-staking",
+        "cbridge",
+        "okx",
+        "aave-v2",
+        "hegic",
+        "across",
+        "fables",
+        "gearbox",
+        "falcon-finance",
+        "sushiswap",
+        "wise-token",
+        "rain",
+        "starknet-bridge",
+        "tectonic",
+        "kyros",
+        "gate",
+        "dolomite",
+        "streamflow",
+        "yield-yak-aggregator",
+        "grove-finance",
+        "waterneuron",
+        "cronos-zkevm-bridge",
+        "eigencloud",
+        "badger-dao",
+        "serum"
+      ],
+      "calibration": [
+        "bitkub",
+        "osmosis-dex",
+        "beefy",
+        "re",
+        "kava-lend",
+        "anvil",
+        "concentrator",
+        "superfluid",
+        "fx-protocol",
+        "bitkan",
+        "index-coop",
+        "bitway-earn",
+        "usual-usd0",
+        "cap",
+        "belt-finance",
+        "aura",
+        "enzyme-finance",
+        "chutes",
+        "reservoir-protocol",
+        "looped-hype",
+        "harmonix-finance",
+        "merlins-seal",
+        "evaa-protocol",
+        "solstice",
+        "xsy",
+        "taiko-bridge"
+      ],
+      "audit": [
+        {
+          "slug": "pumpbtc",
+          "actual": 17.442315918409815,
+          "predicted": 15.795525531735233
+        },
+        {
+          "slug": "kinetic",
+          "actual": 12.56702841365238,
+          "predicted": 15.827998662726932
+        },
+        {
+          "slug": "metalx-lending",
+          "actual": 15.99893986100576,
+          "predicted": 15.870740909818625
+        },
+        {
+          "slug": "synapse-cross-chain-bridge",
+          "actual": 17.06772297228038,
+          "predicted": 15.213480624045644
+        },
+        {
+          "slug": "api3",
+          "actual": 17.371748651828767,
+          "predicted": 15.458421723766751
+        },
+        {
+          "slug": "reserve-protocol",
+          "actual": 18.308090971182242,
+          "predicted": 16.09555350816903
+        },
+        {
+          "slug": "polygon-bridge",
+          "actual": 20.61976074669956,
+          "predicted": 18.093064387662807
+        },
+        {
+          "slug": "nexo",
+          "actual": 20.37501058343843,
+          "predicted": 15.386566139406947
+        },
+        {
+          "slug": "acryptos",
+          "actual": 11.973068134369088,
+          "predicted": 15.403647450474427
+        },
+        {
+          "slug": "huma",
+          "actual": 16.400090280525227,
+          "predicted": 17.14477796749393
+        },
+        {
+          "slug": "solomon-usdv",
+          "actual": 15.558005200388411,
+          "predicted": 15.311772833182046
+        },
+        {
+          "slug": "blur-bids",
+          "actual": 16.76677680975486,
+          "predicted": 15.356200384252185
+        },
+        {
+          "slug": "railgun",
+          "actual": 18.463530077231933,
+          "predicted": 16.54184835625427
+        },
+        {
+          "slug": "uranium.io",
+          "actual": 16.018412543828955,
+          "predicted": 15.397900218263551
+        },
+        {
+          "slug": "stusdt",
+          "actual": 16.08836772241573,
+          "predicted": 16.139809695491827
+        },
+        {
+          "slug": "flying-tulip-lend",
+          "actual": 17.760963155712805,
+          "predicted": 15.382177068361903
+        },
+        {
+          "slug": "mansory",
+          "actual": 15.52727055469525,
+          "predicted": 15.08599500903682
+        },
+        {
+          "slug": "convex-finance",
+          "actual": 18.814147100759335,
+          "predicted": 17.25461096417446
+        },
+        {
+          "slug": "renzo",
+          "actual": 17.205007252793617,
+          "predicted": 16.431281904719796
+        },
+        {
+          "slug": "meth-protocol",
+          "actual": 14.416186574897008,
+          "predicted": 17.247442233334258
+        },
+        {
+          "slug": "brickken",
+          "actual": 15.599225926660475,
+          "predicted": 16.087193911637673
+        },
+        {
+          "slug": "xdai-stake-bridge",
+          "actual": 10.938378763646385,
+          "predicted": 16.899057365247966
+        },
+        {
+          "slug": "mantle-bridge",
+          "actual": 21.010438551197325,
+          "predicted": 16.46263497697575
+        },
+        {
+          "slug": "hipo",
+          "actual": 15.127130940625245,
+          "predicted": 15.36120564361595
+        },
+        {
+          "slug": "ston.fi",
+          "actual": 17.2201072886205,
+          "predicted": 15.73817677352607
+        },
+        {
+          "slug": "swissborg",
+          "actual": 18.6967034139698,
+          "predicted": 17.47515674762874
+        }
+      ],
+      "radius50": 1.1692713127427385,
+      "radius80": 2.963669360729689,
+      "hits50": 9,
+      "hits80": 21,
+      "coverage50": 0.34615384615384615,
+      "coverage80": 0.8076923076923077,
+      "mask": [
+        0,
+        1
+      ]
+    },
+    "coverage50": 0.34615384615384615,
+    "coverage80": 0.8076923076923077,
+    "calibration_n": 26,
+    "audit_n": 26,
+    "radius50": 1.1692713127427385,
+    "radius80": 2.963669360729689,
+    "retained": 2,
+    "iterations": 200,
+    "scale_slope": 0.47843654442511085
+  },
+  "counts": {
+    "SKIP": 177,
+    "FARM": 3,
+    "THIN": 16
+  },
+  "rows": 196,
+  "watch": 40
+}

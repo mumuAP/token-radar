@@ -1,0 +1,24 @@
+/* Active chart and disclosure styling; no fixed-height table container. */
+:root {
+  color-scheme: dark;
+  --accent: #70dfbc;
+  --muted: #a6b7cb;
+}
+* { box-sizing: border-box; }
+button:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+th { cursor: pointer; }
+.scale-chart text { fill: var(--muted); font-size: 9px; }
+.forest { margin-top: 24px; border-top: 1px solid #30435a; }
+.forest svg { height: 440px; }
+.forest text { fill: #dbe8f5; font-size: 12px; }
+details { margin-top: 18px; padding: 12px; background: #142338; }
+summary { cursor: pointer; color: var(--accent); }
+#best { color: var(--accent); font-size: 12px; }
+body > p { margin: 16px 50px; }
+a { color: var(--accent); }
+.grid td { padding: 5px; }
+.grid h3 { margin: 12px 0 7px; }
+.grid p { font-size: 12px; }
