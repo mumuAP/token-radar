@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>SIGNAL / Method</title>
+<link rel="stylesheet" href="v3.css">
+<body><main>
+<h1>Model assumptions and limits</h1>
+<p><a href="index.html">Return to radar</a></p>
+<p>DefiLlama records no token for candidates. These are our own estimates, not launch predictions or guaranteed rewards. The snapshot contains no verified points or airdrop programme.</p>
+<h2>Probability and missing dates</h2>
+<p>The ridge classifier fits cross-sectional token records. Missing dates use the median tracking age of the same category in training, falling back to the training population median when fewer than five dated peers exist. No missingness indicator is fitted. The same exposure enters the constant-hazard scenario 1 − (1 − q)^(1/max(1,age)), bootstrap refits and sensitivities. Each bootstrap recomputes its own median.</p>
+<p>Ten-fold validation holds out whole slug-sorted folds. Forward validation excludes missing dates and trains strictly before each test block. Family rates exclude every copy of the target slug and use training labels only. Features survive only if both Brier scores improve. Selection reuses validation folds and is not nested; current snapshot features are not historical backtests.</p>
+<h2>Value and uncertainty</h2>
+<p>Conditional value is a Huber TVL scale curve times a shrunken category adjustment. Category residuals shrink by n/(n+12). Additional terms must improve both validation errors. The headline reports median multiplicative error. The flat comparator uses training median market-cap/TVL. Positive-cap peers are selected by category first, then absolute log TVL distance, with deterministic slug ties.</p>
+<p>200 fixed-seed bootstrap refits provide parameter P25–P75 ranges, not predictive intervals. Separate development/calibration/audit populations measure residual coverage. Market regime, supply design, eligibility and contract failure are not modeled.</p>
+<h2>Farm assumptions</h2>
+<p>Default capital $5,000, allocation 7%, duration 90 days, annual Treasury carry 4%, threshold $20/manual hour. Reward = implied value × allocation × capital/(TVL+capital). Net subtracts fees and carry. FARM requires positive net and at least the threshold; THIN has positive net below it; otherwise SKIP. Large TVL can dilute participation enough to make a high-ranked protocol SKIP.</p>
+<p>The board expands a complete assumed gas table. Unlisted chains use $3/transaction; non-mainstream funding routes add an assumed $5. These are modeling constants, not quotes. Transactions depend on action category; time is the sum of research, funding, approval, action, maintenance and exit steps. Category workflows are conditional, not verified interfaces. Lending uses at most 10% borrowing and health factor above 2; liquidation, slippage, impermanent loss and redemption restrictions still require review.</p>
+<p>Break-even capital is the lower positive root of rC²+(rT+fees−V×share)C+fees×T=0, when it exists. Higher capital need not remain profitable. No yield, tax, slippage or principal-loss allowance is credited. No wallet is accessed.</p>
+<h2>Data dictionary / 数据与人群</h2>
+<p>输入是一份固定时点的 DefiLlama 快照，共 758 个协议。页面的去向条和 All protocols 页逐条对账，每个 slug 只能出现一次。候选集合有 196 行，包含全部 40 个 watchlist。watchlist 是题目提供的研究名单，不表示项目承诺发币，也不意味着安全。榜单中的“DefiLlama 记录无代币”只描述输入记录，不能据此断言现实世界没有代币。</p>
+<table><tr><th>字段</th><th>用途和边界</th></tr>
+<tr><td>slug / name</td><td>唯一标识、展示、稳定排序和名称家族启发式。相似名称不证明法律或技术关联。</td></tr>
+<tr><td>category / chains</td><td>类别用于可比性、收缩和分类特征；链列表用于假设手续费和部署研究。链存在不保证所有产品均可使用。</td></tr>
+<tr><td>tvl_usd / change_7d</td><td>当前锁仓规模和七日变化。TVL 不是收入、利润、可赎回资产或未来增长承诺。</td></tr>
+<tr><td>mcap_usd</td><td>正值是市值参照的必要条件；不是完全稀释估值。供应结构差异没有被模型消除。</td></tr>
+<tr><td>symbol / gecko_id</td><td>用于判断是否有代币记录。缺失字段不等价于官方否认代币。</td></tr>
+<tr><td>listed_at</td><td>数据源追踪日期，用作暴露年限代理，不是上线日或成立日。缺失时展示估算提示。</td></tr></table>
+<p>候选筛选先排除已有代币记录，再排除交易所和桥类；符合规则的 watchlist 保留。其他候选还需排除液态质押、再质押资产、名称呈现 wrapped/staked/staking 的产品和版本化产品。请以共享模型 eligibility 的实际判定及页面逐条去向为准，而不是按名称猜测。分类训练集合与候选集合不同：训练需要同时包含有代币和无代币记录，否则无法学习分类。</p>
+<h2>Value construction / 价值模型细节</h2>
+<p>价值训练使用正市值且正 TVL 的快照记录。目标为市值的自然对数，规模输入为变换后的 TVL。Huber 拟合降低极端残差的权重，避免一个极端协议完全决定曲线；它不会让异常数据消失，也不能保证外推可靠。模型保留的附加项必须同时改善留一和时间顺序验证的误差。最终条件价值由指数变换得到，再乘十二个月情景概率，四舍五入为正整数。</p>
+<p>类别调整来自训练样本的平均对数残差，乘 n/(n+12) 收缩因子。样本少的类别更接近总体曲线，样本多的类别保留更多自身信息。类别调整只有在验证支持时采用。页面金色曲线表示类别调整之前的规模拟合，绿色点表示同类别，选中协议的金点表示条件价值；不能把点与曲线的距离直接解释成市场套利空间。</p>
+<p>参照表是帮助读者理解量级的展示集合，不是重新拟合价值模型的训练集。本次只过滤展示参照，保持 v4 的估值训练和经济结论，以便前后比较。榜单按隐含价值排序，不按用户净收益排序；高 TVL 的协议可能拥有高条件价值，却因参与份额被稀释而显示 SKIP。</p>
+<h2>Probability construction / 发币情景</h2>
+<p>岭逻辑回归拟合的是截面上是否已有代币记录。输入分组依次考察 TVL、追踪年限、七日变化、类别、版本名称、名称家族、链数和确定性噪声。岭惩罚约束系数，减少小类别或相关变量造成的不稳定，但不会自动解决样本偏差。家族特征只使用训练折的标签，扣除目标 slug 的全部记录；没有可用家族成员时退回训练先验。</p>
+<p>缺失日期不作为独立特征。训练内同类别有至少五个可用日期时采用其中位追踪年限，否则采用训练总体中位数。每次重拟合和 bootstrap 都重新计算中位数，不借用验证折的日期统计。页面显示“日期未知 · 同类估算”，避免把填充值误认为观测事实。未来日期会受到非负年限约束；情景转换还使用至少一年暴露的下限。</p>
+<p>截面概率 q 经常数风险假设变换为 1−(1−q)^(1/max(1,age))。这个转换是情景假设，既不是基于真实发币事件时间拟合的生存模型，也不是经过未来十二个月结果验证的预测概率。短年限、家族名称和当前 TVL 都可能带来偏差。不要把概率数字当作项目团队计划的证据。</p>
+<h2>Validation protocol / 如何读验证</h2>
+<table><tr><th>检查</th><th>解释</th></tr>
+<tr><td>10 折 Brier / AUC</td><td>按 slug 稳定分折。Brier 衡量概率与标签的平方误差，越低越好；AUC 衡量正负样本排序，越高越好。它们回答不同问题。</td></tr>
+<tr><td>向前验证</td><td>仅使用追踪日期严格早于测试块的训练记录，缺失日期不进入时间验证。相同日期不跨越严格时间边界。</td></tr>
+<tr><td>特征保留</td><td>分类变量必须同时改善两种 Brier；价值变量必须改善两种误差。确定性噪声作为安慰剂，不能被解释为经济驱动。</td></tr>
+<tr><td>留一价值误差</td><td>每次拿掉一个已发币参照再估计它。中位倍数误差 1 为理想，较大表示典型偏差更大；不是美元平均误差。</td></tr>
+<tr><td>平坦基线</td><td>使用训练集合市值/TVL 中位数，不使用测试协议自身的比值。复杂模型应与这个简单比较对象一起阅读。</td></tr></table>
+<p>特征选择和报告使用同一组验证结果，因此不是嵌套交叉验证，报告可能偏乐观。所谓向前验证仍使用同一份当前快照中的财务字段，并未恢复历史时点 TVL，不能称为可交易历史回测。协议存活、数据覆盖和分类选择也会影响结果。验证数字支持比较模型，不足以证明未来收益。</p>
+<h2>Intervals / 区间不是保证</h2>
+<p>榜单的 P25–P75 来自 200 次固定种子重抽样重拟合，描述所选模型下参数和样本扰动的不确定性。固定种子保证同一输入逐字节复现，而不是保证模型正确。模型结构选择的不确定性、未观测风险和市场状态变化没有完整进入该区间。</p>
+<p>覆盖率使用另外划分的 development、calibration、audit 集合：先选择与拟合，再用校准残差确定半径，最后在未用于校准的样本审计。标称 50% 与 80% 是目标，不应替换为实际覆盖率；页面同时报告实测。覆盖不足说明误差结构或样本量有限，不能通过把展示区间叫作“置信保证”来消除。</p>
+<h2>Farm assumptions / 可复算假设表</h2>
+<table><tr><th>参数</th><th>假设</th></tr>
+<tr><td>默认本金 / 情景本金</td><td>$5,000；另计算 $1,000 和 $25,000。每次都调用同一 plan 函数。</td></tr>
+<tr><td>分配比例 / 期限</td><td>7% / 90 天；快照没有积分规则或空投承诺。</td></tr>
+<tr><td>资金占用 / 时间门槛</td><td>年化 4% 国库券机会成本；每人工小时 $20。</td></tr>
+<tr><td>Ethereum / Tron</td><td>每笔 $2.50 / $2，均为假设。</td></tr>
+<tr><td>Arbitrum、BSC、Binance</td><td>每笔 $0.08；Optimism $0.06。</td></tr>
+<tr><td>Base、Mantle、Polygon、Sui、Aptos</td><td>前两者 $0.03，其余 $0.02。</td></tr>
+<tr><td>Solana / Avalanche、Blast、Hyperliquid L1</td><td>$0.01 / $0.05。</td></tr>
+<tr><td>Linea、zkSync Era、Scroll / 其他链</td><td>$0.10 / 默认 $3。部分资金路线另加假设 $5。</td></tr></table>
+<p>模型选择手续费假设最低的部署链，同费率时按链名稳定排序。实际应优先核实已有资金、可用产品和退出流动性，不能仅因假设 gas 低就跨链。复杂类别假设 11 笔操作，其他类别 7 笔。人工时间来自七个步骤相加；研究文字增加提醒不偷偷改变计费时间。更高本金可以摊薄固定手续费，但资金占用线性增加，参与奖励会饱和，不能无限放大本金来保证收益。</p>
+<h2>Peer display / 展示同类规则</h2>
+<p>只选正市值、正 TVL 的记录，并复用概率模块的类别排除规则：CEX、Bridge、Canonical Bridge、Cross Chain Bridge、Liquid Staking、Liquid Restaking、Restaked BTC。先按同类别与对数 TVL 距离选取；同类别不足三个时，优先补充借贷/杠杆、收益/金库、交易、衍生品/基础交易分组的近邻，再从剩余可比协议补足五个。距离相同以 slug 决定顺序。</p>
+<p>每行“为何选它”说明同类别、相似类别还是一般可比。表下中位数仅对当前展示的过滤集合计算。同类别少于三个会明示，不会把跨类别参照伪装成严格同类。分组是本作品的人工解释规则，不是数据源提供的相似度标签；风险管理、交易和收益产品之间仍有商业模式差异。</p>
+<h2>Honest use / 局限与使用边界</h2>
+<p>研究步骤只依据快照字段和公开的类别语义生成条件式检查清单，不代表接口已经核实。快照没有积分、分配资格、空投日期、审计报告或实时交易路径，因此本文不推断这些事实。大幅流出、快速流入、短追踪历史、小规模资金池和多链部署分别改变研究重点，不代表模型已量化全部相关风险。</p>
+<p>未计入税费、滑点、无常损失、清算损失、跨链故障和本金永久损失。显示正净收益仍可能损失本金，FARM 只是给定假设下的分类。项目不连接钱包、不执行交易、不请求密钥。用户应把榜单当作可复现研究起点，并自行核实条件，不能把估值、情景概率或净收益当成保证。</p>
+</main></body></html>
